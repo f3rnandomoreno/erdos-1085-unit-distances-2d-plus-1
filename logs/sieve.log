@@ -1,0 +1,50 @@
+mode: alpha + Z + Z_+ bounds
+connected graphs generated (n<=10, e<=13, max degree<=3, up to isomorphism): 2420
+candidate cores (connected, n>=3, alpha+gamma<=5): 163
+cores with e - k_max <= 4: 37
+  core n=3 e=2 gamma=0 alpha=2 Z=1 Z+=1 kPSD<=1 kIND<=0 e-kmax>=1 E=[(0, 1), (0, 2)]
+  core n=4 e=3 gamma=0 alpha=3 Z=2 Z+=1 kPSD<=1 kIND<=0 e-kmax>=2 E=[(0, 1), (0, 2), (0, 3)]
+  core n=4 e=3 gamma=0 alpha=2 Z=1 Z+=1 kPSD<=1 kIND<=1 e-kmax>=2 E=[(0, 1), (0, 2), (1, 3)]
+  core n=3 e=3 gamma=1 alpha=1 Z=2 Z+=2 kPSD<=1 kIND<=1 e-kmax>=2 E=[(0, 1), (0, 2), (1, 2)]
+  core n=5 e=4 gamma=0 alpha=3 Z=2 Z+=1 kPSD<=1 kIND<=1 e-kmax>=3 E=[(0, 1), (0, 2), (0, 3), (1, 4)]
+  core n=4 e=4 gamma=1 alpha=2 Z=2 Z+=2 kPSD<=2 kIND<=1 e-kmax>=2 E=[(0, 1), (0, 2), (0, 3), (1, 2)]
+  core n=5 e=4 gamma=0 alpha=3 Z=1 Z+=1 kPSD<=1 kIND<=1 e-kmax>=3 E=[(0, 1), (0, 2), (1, 3), (2, 4)]
+  core n=4 e=4 gamma=1 alpha=2 Z=2 Z+=2 kPSD<=2 kIND<=1 e-kmax>=2 E=[(0, 1), (0, 2), (1, 3), (2, 3)]
+  core n=6 e=5 gamma=0 alpha=4 Z=2 Z+=1 kPSD<=1 kIND<=1 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (1, 5)]
+  core n=6 e=5 gamma=0 alpha=3 Z=2 Z+=1 kPSD<=1 kIND<=2 e-kmax>=3 E=[(0, 1), (0, 2), (0, 3), (1, 4), (2, 5)]
+  core n=6 e=5 gamma=0 alpha=4 Z=2 Z+=1 kPSD<=1 kIND<=1 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (4, 5)]
+  core n=5 e=5 gamma=1 alpha=3 Z=2 Z+=2 kPSD<=2 kIND<=1 e-kmax>=3 E=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 4)]
+  core n=5 e=5 gamma=1 alpha=2 Z=2 Z+=2 kPSD<=2 kIND<=2 e-kmax>=3 E=[(0, 1), (0, 2), (0, 3), (1, 4), (2, 3)]
+  core n=5 e=5 gamma=1 alpha=3 Z=2 Z+=2 kPSD<=2 kIND<=1 e-kmax>=3 E=[(0, 1), (0, 2), (0, 3), (1, 4), (2, 4)]
+  core n=4 e=5 gamma=2 alpha=2 Z=2 Z+=2 kPSD<=2 kIND<=1 e-kmax>=3 E=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3)]
+  core n=6 e=5 gamma=0 alpha=3 Z=1 Z+=1 kPSD<=1 kIND<=1 e-kmax>=4 E=[(0, 1), (0, 2), (1, 3), (2, 4), (3, 5)]
+  core n=5 e=5 gamma=1 alpha=2 Z=2 Z+=2 kPSD<=2 kIND<=2 e-kmax>=3 E=[(0, 1), (0, 2), (1, 3), (2, 4), (3, 4)]
+  core n=7 e=6 gamma=0 alpha=4 Z=2 Z+=1 kPSD<=1 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 6)]
+  core n=6 e=6 gamma=1 alpha=3 Z=3 Z+=2 kPSD<=2 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 3)]
+  core n=6 e=6 gamma=1 alpha=3 Z=2 Z+=2 kPSD<=2 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 4)]
+  core n=7 e=6 gamma=0 alpha=4 Z=2 Z+=1 kPSD<=1 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (2, 5), (3, 6)]
+  core n=7 e=6 gamma=0 alpha=4 Z=2 Z+=1 kPSD<=1 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (2, 5), (4, 6)]
+  core n=6 e=6 gamma=1 alpha=3 Z=2 Z+=2 kPSD<=2 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 5)]
+  core n=6 e=6 gamma=1 alpha=3 Z=2 Z+=2 kPSD<=2 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 3), (1, 4), (2, 5)]
+  core n=6 e=6 gamma=1 alpha=3 Z=2 Z+=2 kPSD<=2 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (2, 5), (3, 4)]
+  core n=6 e=6 gamma=1 alpha=3 Z=2 Z+=2 kPSD<=2 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (2, 5), (4, 5)]
+  core n=7 e=6 gamma=0 alpha=4 Z=2 Z+=1 kPSD<=1 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (4, 5), (5, 6)]
+  core n=6 e=6 gamma=1 alpha=3 Z=2 Z+=2 kPSD<=2 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (2, 3), (4, 5)]
+  core n=6 e=6 gamma=1 alpha=4 Z=2 Z+=2 kPSD<=2 kIND<=1 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (2, 4), (4, 5)]
+  core n=5 e=6 gamma=2 alpha=2 Z=2 Z+=2 kPSD<=2 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 3)]
+  core n=5 e=6 gamma=2 alpha=2 Z=2 Z+=2 kPSD<=2 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (3, 4)]
+  core n=5 e=6 gamma=2 alpha=3 Z=3 Z+=2 kPSD<=2 kIND<=1 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (2, 4), (3, 4)]
+  core n=4 e=6 gamma=3 alpha=1 Z=3 Z+=3 kPSD<=3 kIND<=2 e-kmax>=3 E=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+  core n=6 e=6 gamma=1 alpha=3 Z=2 Z+=2 kPSD<=2 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (1, 3), (2, 4), (3, 5), (4, 5)]
+  core n=7 e=7 gamma=1 alpha=3 Z=3 Z+=2 kPSD<=2 kIND<=3 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 6), (4, 5)]
+  core n=6 e=7 gamma=2 alpha=2 Z=3 Z+=3 kPSD<=3 kIND<=3 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 3), (4, 5)]
+  core n=5 e=7 gamma=3 alpha=2 Z=3 Z+=3 kPSD<=3 kIND<=2 e-kmax>=4 E=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (2, 3), (3, 4)]
+Case B: core multisets examined: 75; instances (multiset, a, b): 34
+Case B: survivors of (i), (ii) and dim R <= sum k + 1: 5
+    {"cores": ["(n=3, E=[(0, 1), (0, 2)])", "(n=4, E=[(0, 1), (0, 2), (1, 3), (2, 3)])"], "a": 0, "b": 1, "d": 4, "q": 7, "k_bounds": [[1, 0], [2, 1]], "dimR_bound_with_t_lemmas": 2}
+    {"cores": ["(n=3, E=[(0, 1), (0, 2)])", "(n=5, E=[(0, 1), (0, 2), (1, 3), (2, 4), (3, 4)])"], "a": 1, "b": 0, "d": 4, "q": 7, "k_bounds": [[1, 0], [2, 2]], "dimR_bound_with_t_lemmas": 3}
+    {"cores": ["(n=4, E=[(0, 1), (0, 2), (1, 3)])", "(n=4, E=[(0, 1), (0, 2), (1, 3), (2, 3)])"], "a": 1, "b": 0, "d": 4, "q": 7, "k_bounds": [[1, 1], [2, 1]], "dimR_bound_with_t_lemmas": 3}
+    {"cores": ["(n=3, E=[(0, 1), (0, 2), (1, 2)])", "(n=4, E=[(0, 1), (0, 2), (1, 3), (2, 3)])"], "a": 2, "b": 0, "d": 4, "q": 7, "k_bounds": [[1, 1], [2, 1]], "dimR_bound_with_t_lemmas": 3}
+    {"cores": ["(n=3, E=[(0, 1), (0, 2)])", "(n=3, E=[(0, 1), (0, 2)])", "(n=3, E=[(0, 1), (0, 2), (1, 2)])"], "a": 0, "b": 0, "d": 4, "q": 7, "k_bounds": [[1, 0], [1, 0], [1, 1]], "dimR_bound_with_t_lemmas": 2}
+Case B: survivors after the t-rigidity lemmas (P3, C4): 0
+Case A control (b <= 59 only; the proof of Case A is by hand): instances 402, survivors 0

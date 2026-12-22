@@ -1,0 +1,24 @@
+d=4 nucleos=['K3'] a=0 b=3 q=6: dim R max <= 3  descartado
+d=4 nucleos=['T32'] a=0 b=2 q=7: dim R max <= 3  descartado
+d=4 nucleos=['C5'] a=0 b=2 q=7: dim R max <= 3  descartado
+d=4 nucleos=['P3', 'C4'] a=0 b=1 q=7: dim R max <= 3  descartado
+d=4 nucleos=['P4', 'K3'] a=0 b=1 q=7: dim R max <= 3  descartado
+d=4 nucleos=['K3', 'K3'] a=1 b=1 q=7: dim R max <= 3  descartado
+d=4 nucleos=['S222'] a=0 b=1 q=7: dim R max <= 3  descartado
+d=4 nucleos=['P7'] a=0 b=1 q=7: dim R max <= 2  descartado
+d=4 nucleos=['C6'] a=1 b=1 q=7: dim R max <= 3  descartado
+d=4 nucleos=['P3', 'P3', 'K3'] a=0 b=0 q=7: dim R max <= 2  descartado
+d=4 nucleos=['P3', 'P6'] a=0 b=0 q=7: dim R max <= 2  descartado
+d=4 nucleos=['P3', 'C5'] a=1 b=0 q=7: dim R max <= 3  descartado
+d=4 nucleos=['P4', 'P5'] a=0 b=0 q=7: dim R max <= 3  descartado
+d=4 nucleos=['P4', 'C4'] a=1 b=0 q=7: dim R max <= 3  descartado
+d=4 nucleos=['K3', 'P5'] a=1 b=0 q=7: dim R max <= 3  descartado
+d=4 nucleos=['K3', 'C4'] a=2 b=0 q=7: dim R max <= 3  descartado
+d=4 nucleos=['P8'] a=1 b=0 q=7: dim R max <= 2  descartado
+d=4 nucleos=['C7'] a=2 b=0 q=7: dim R max <= 3  descartado
+d=5 nucleos=['K3'] a=0 b=4 q=7: dim R max <= 4  descartado
+d=5 nucleos=['T32'] a=0 b=3 q=8: dim R max <= 4  descartado
+d=5 nucleos=['C5'] a=0 b=3 q=8: dim R max <= 4  descartado
+d=5 nucleos=['P4', 'K3'] a=0 b=2 q=8: dim R max <= 3  descartado
+d=5 nucleos=['K3', 'K3'] a=1 b=2 q=8: dim R max <= 3  descartado
+fin

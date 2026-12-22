@@ -1,0 +1,608 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\cov}{cov}
+\DeclareMathOperator{\rk}{rank}
+
+\title{Unit distances among $2d+1$ points in $\mathbb R^d$}
+\author{Fernando Moreno Ruiz}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $f_d(n)$ be the largest number of pairs at distance exactly $1$ among $n$
+distinct points of $\mathbb R^d$. The values of $f_d(n)$ for $n\le 2d$ are
+known. We prove that
+\[
+f_d(2d+1)=\binom{2d+1}{2}-(d+4)=2d^2-4\qquad\text{for every } d\ge 4 .
+\]
+The case $d=4$ is a known theorem of Brass and van Wamelen, and the statement is false for $d=3$, where
+$f_3(7)=15$. The lower bound is a cross-polytope plus one point. The upper
+bound is a linear-algebra argument about the Gram matrix of the
+configuration. All of it is proved by hand except one step: in the case
+without antipodal pairs, the argument reduces, uniformly in $d$, to a finite
+list of small graphs. That list is checked by an exact computer enumeration,
+which leaves five configurations, all with $d=4$, and two short lemmas rule
+these out. This is a finite-$n$ result. It says nothing about the
+asymptotic question of Erd\H{o}s Problem~\#1085.
+\end{abstract}
+
+\section{Introduction}
+
+For $n$ points in $\mathbb R^d$ let $f_d(n)$ denote the maximum number of
+unit-distance pairs. Erd\H{o}s Problem~\#1085 asks for estimates of $f_d(n)$.
+This note is about the opposite, finite regime: $n$ close to $d$.
+
+A working report on Problem~\#1085 \cite{EPD} proves the following
+elementary facts: $f_d(n)=\binom n2$ for $n\le d+1$;
+$f_d(d+2)=\binom{d+2}2-1$; $f_d(d+k)\le\binom{d+k}2-k$ for every $k\ge3$, with
+equality for $3\le k\le d$; and $f_3(7)=15$. This settles all $n\le 2d$.
+Its proof of the inequality is reproduced in Section~\ref{sec:nearsimplex},
+since we use it repeatedly. The next case is $n=2d+1$.
+
+\begin{theorem}\label{thm:main}
+For every $d\ge 4$, any $2d+1$ distinct points of $\mathbb R^d$ span at least
+$d+4$ pairs at distance different from $1$, and this is attained. Hence
+\[
+f_d(2d+1)=2d^2-4 .
+\]
+\end{theorem}
+
+\paragraph{What is known.} For $d=4$ the theorem is not new. Brass \cite{Brass}
+and van Wamelen \cite{vW} determined $f_4(n)$ for every $n$: for $n\ge5$ not
+divisible by $8$ or $10$ it equals $\lfloor n^2/4\rfloor+n-1$ (see Swanepoel
+\cite[\S1]{Sw}), which gives $f_4(9)=28=2\cdot4^2-4$. For
+$d\ge5$ we found no previous statement of $f_d(2d+1)$ (Section~\ref{sec:lit}).
+That is a failed search, not a proof of novelty. For $d=3$ the formula fails:
+$f_3(7)=15=2\cdot 3^2-3$, attained by the pentagonal bipyramid \cite{EPD}.
+
+\paragraph{What is proved by hand and what by computer.} The lower bound
+(Section~\ref{sec:constr}) and every lemma are proved by hand. So are
+\begin{itemize}
+\item the case in which some isolated non-unit pair is antipodal
+(Section~\ref{sec:caseA});
+\item the reduction of the remaining case to a finite list of graphs
+(Proposition~\ref{prop:reduction}). This reduction is uniform in $d$.
+\end{itemize}
+The finite list is then checked by an exact enumeration in pure Python with
+integer arithmetic (Section~\ref{sec:enum}). It leaves five configurations,
+all with $d=4$, and Lemma~\ref{lem:trigid} rules them out by hand.
+Section~\ref{sec:indep} describes two independent checks: a direct
+enumeration of all candidate graphs for $d=4,5,6$, and a referee's
+verification by a different reduction.
+
+\section{Constructions}\label{sec:constr}
+
+\begin{proposition}\label{prop:constr}
+For $d\ge2$ let $x=(c\,e_1+s\,e_2)/\sqrt2$ with $c^2+s^2=1$ and $cs\ne0$. The
+$2d+1$ points $\{\pm e_i/\sqrt2:1\le i\le d\}\cup\{x\}$ have exactly $d+4$
+non-unit pairs.
+\end{proposition}
+
+\begin{proof}
+Two points $\pm e_i/\sqrt2$, $\pm e_j/\sqrt2$ with $i\ne j$ are at distance
+$1$, and the $d$ antipodal pairs are at squared distance $2$. Since
+$|x|^2=1/2$, we get $|x\mp e_i/\sqrt2|^2=1\mp\sqrt2\,x_i$. This equals $1$
+for $i\ge3$ and differs from $1$ for $i=1,2$. The $d+4$ non-unit pairs are
+therefore the $d$ antipodal pairs and the four pairs from $x$ to $\pm
+e_1/\sqrt2,\pm e_2/\sqrt2$.
+\end{proof}
+
+In this example the non-unit graph is $(d-2)K_2$ plus a ``bowtie'': two
+triangles sharing the vertex $x$. The script
+\texttt{code/construction.py} checks the construction in exact rational
+arithmetic ($c=3/5$, $s=4/5$) for $2\le d\le40$.
+
+\begin{remark}[Lenz configurations; non-uniqueness]\label{rem:lenz}
+Let $d=2p$ be even. A Lenz configuration places the points on $p$ circles
+centred at the origin, in mutually orthogonal planes, with radii
+$r_i^2+r_j^2=1$ for $i\ne j$. Points on different circles are then at
+distance $1$. With the optimised choice of Swanepoel \cite[Prop.~9]{Sw}, one
+gets $t_p(2d+1)+2d$ unit distances, where $t_p$ is the Tur\'an number. This
+also equals $2d^2-4$; \texttt{construction.py} checks the identity for even
+$4\le d\le 40$.
+
+For $p\ge3$ all radii equal $1/\sqrt2$. A unit chord then subtends $90^\circ$,
+the parts have sizes $4,\dots,4,5$, and the configuration is of the type in
+Proposition~\ref{prop:constr}. For $d=4$ the radii may differ. Take a unit
+regular pentagon on a circle of radius$^2$ $(5+\sqrt5)/10$, and $4$ points at
+angles $0^\circ,144^\circ,288^\circ,72^\circ$ on the orthogonal circle of
+radius$^2$ $(5-\sqrt5)/10$. This gives $28$ unit distances. Its non-unit graph
+is $C_5+P_4$, which is not isomorphic to the one of
+Proposition~\ref{prop:constr}; this is checked exactly in
+$\mathbb Q(\sqrt5)$. So the extremal configuration is not unique. We make no
+uniqueness claim for any $d$.
+\end{remark}
+
+\section{Preliminaries}
+
+Throughout, $p_1,\dots,p_N$ are distinct points of $\mathbb R^d$, and $H$ is the
+graph on $[N]$ whose edges are the non-unit pairs. Let $q=|E(H)|$. For
+$e=uv\in E(H)$ write $|p_u-p_v|^2=1+\delta_e$, so that $\delta_e>-1$
+(the points are distinct) and $\delta_e\neq0$. Let $\Delta$ be the
+symmetric matrix with $\Delta_{uv}=\delta_e$ on edges and $0$ elsewhere, and
+put
+\[
+M=I-\Delta .
+\]
+Note that $M\in S(H)$: it is symmetric, and its off-diagonal entry $uv$ is
+nonzero exactly when $uv\in E(H)$.
+
+\begin{lemma}[Gram identity]\label{lem:gram}
+For $x\in\one^\perp$ we have $x^TMx=2\bigl|\sum_ix_ip_i\bigr|^2$. Hence $M$
+restricted to $\one^\perp$ is positive semidefinite. Its radical
+\[
+R=\{x\in\one^\perp: Mx\in\operatorname{span}(\one)\}
+  =\Bigl\{x\in\one^\perp:\textstyle\sum_ix_ip_i=0\Bigr\}
+\]
+has dimension at least $N-1-d$.
+\end{lemma}
+
+\begin{proof}
+Let $D_{ij}=|p_i-p_j|^2=|p_i|^2+|p_j|^2-2p_i\cdot p_j$. For
+$\sum x_i=0$ this gives $x^TDx=-2|\sum x_ip_i|^2$. Since $D=J-I+\Delta$ and
+$x^TJx=0$, we get $x^TDx=-x^TMx$. The radical of a positive semidefinite form
+is its set of isotropic vectors. These are the affine dependences of the
+$p_i$, which form a space of dimension $N-1-\dim\operatorname{aff}(p_i)\ge N-1-d$.
+\end{proof}
+
+\begin{corollary}[unit simplex]\label{cor:simplex}
+If $S$ is independent in $H$, then $|S|\le d+1$. In particular
+$\alpha(H)\le d+1$, and a minimum vertex cover of $H$ has at least $N-d-1$
+vertices.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:gram} to the points of $S$. There $M=I$, so $R=0$ and
+$|S|-1-d\le0$.
+\end{proof}
+
+\begin{lemma}\label{lem:neg}
+$M$ has at most one negative eigenvalue. Since $M$ is block diagonal, one
+block for each connected component of $H$, at most one block $M_C$ has a
+negative eigenvalue.
+\end{lemma}
+
+\begin{proof}
+A $2$-dimensional subspace on which $M$ is negative definite would meet
+$\one^\perp$ nontrivially, contradicting Lemma~\ref{lem:gram}.
+\end{proof}
+
+\begin{remark}
+A component $K_2$ with $\delta>1$ also has a negative eigenvalue, $1-\delta$.
+Below we only use the weaker statement of Lemma~\ref{lem:neg}: at most one
+\emph{core} (defined next) has a negative eigenvalue. This is weaker, hence
+still valid.
+\end{remark}
+
+\paragraph{Components.} Write the components of $H$ as follows:
+\begin{itemize}
+\item $a$ isolated vertices;
+\item $b$ components $K_2$; such a $K_2$ is \emph{antipodal} if $\delta=1$,
+that is, if its two points are at squared distance $2$;
+\item the \emph{cores}, which are the components $C$ with $n_C\ge3$ vertices.
+For a core, $e_C$ is the number of edges, $\gamma_C=e_C-n_C+1$ the
+cyclomatic number, $\alpha_C$ the independence number, $M_C$ the
+corresponding block and $k_C=\dim\ker M_C$.
+\end{itemize}
+A core is \emph{t-rigid} if $\one_C\notin\operatorname{Im}M_C$, equivalently
+if $\ker M_C\not\subseteq\one_C^\perp$.
+
+\begin{lemma}[the radical by components]\label{lem:radical}
+\begin{enumerate}
+\item[(A)] Suppose some $K_2$ component is antipodal, and let $b_1\le b$ be
+the number of antipodal ones. Then $\dim R=b_1+\sum_Ck_C-1$.
+\item[(B)] Suppose no $K_2$ component is antipodal. Then
+$\dim R\le\sum_Ck_C+1$. If moreover some core is t-rigid, then
+$\dim R=\sum_Ck_C-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $x\in R$ with $Mx=t\one$. On an isolated vertex, $x_v=t$. On a $K_2$
+$\{u,v\}$ with parameter $\delta$, subtracting the two equations gives
+$(1+\delta)(x_u-x_v)=0$. Hence $x_u=x_v=s$ with $(1-\delta)s=t$. If
+$\delta=1$, this forces $t=0$ and leaves $s$ free; otherwise $s$ is
+determined by $t$. On a core, $M_Cx_C=t\one_C$.
+
+(A) Here $t=0$, so $R=\ker M\cap\one^\perp$. The kernel vector
+$e_u+e_v$ of an antipodal $K_2$ is not orthogonal to $\one$, so
+$\dim R=\dim\ker M-1$. The kernel of a block $K_2$ has dimension $1$ if it
+is antipodal and $0$ otherwise.
+
+(B) The solutions $(t,x)$ of the block equations form a space of dimension at
+most $\sum k_C+1$, and $R$ is cut out of it by $\sum x_i=0$. If some core is
+t-rigid, its block equation has no solution with $t\ne0$, so $t=0$. The
+functional $\sum x_i$ is then nonzero on $\bigoplus\ker M_C$.
+\end{proof}
+
+\begin{lemma}[nullity bounds for a core]\label{lem:nullity}
+Let $C$ be a core.
+\begin{enumerate}
+\item[(a)] $k_C\le n_C-\alpha_C$. If $M_C$ has a negative eigenvalue, then
+$k_C\le n_C-\alpha_C-1$.
+\item[(b)] $k_C\le Z(C)$. If $M_C\succeq0$, then $k_C\le Z_+(C)$. Here $Z$ and
+$Z_+$ are the zero forcing number and the positive semidefinite zero forcing
+number \cite{AIM,BBF}.
+\item[(c)] If $C=K_3$, then $k_C\le1$.
+\item[(d)] $e_C-k_C\ge \gamma_C+\alpha_C-1\ge1$.
+\item[(e)] $n_C\le 2(\alpha_C+\gamma_C)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The principal submatrix on an independent set is the identity. So
+$\rk M_C\ge\alpha_C$, and if there is a negative eigenvalue the rank is at
+least (number of positive eigenvalues)$+1\ge\alpha_C+1$.
+
+(b) This is the standard argument, which we include. Let $B$ be a zero
+forcing set and $x\in\ker M_C$ with $x_B=0$. If $u\in B$ has a unique
+neighbour $w\notin B$, row $u$ gives $(M_C)_{uw}x_w=0$, so $x_w=0$. Forcing
+all vertices gives $x=0$, so $k_C\le|B|$.
+
+For $M_C\succeq0$ use the positive semidefinite rule. Let $W_1,\dots,W_l$ be
+the components of $C-B$ and $x^{(i)}$ the restriction of $x$ to $W_i$. Since
+$x_B=0$ and there are no edges between distinct $W_i$, we have
+$0=x^TM_Cx=\sum_ix^{(i)T}M_Cx^{(i)}$. Every term is $\ge0$, so every term is
+$0$, and positive semidefiniteness gives $M_Cx^{(i)}=0$. If $u\in B$ has a
+unique neighbour $w$ in $W_i$, row $u$ of $M_Cx^{(i)}=0$ gives $x_w=0$.
+Iterating proves the claim.
+
+(c) The $2\times2$ principal minor on an edge is $1-\delta_e^2$, which
+vanishes only if $\delta_e=1$ (because $\delta_e>-1$). If all three
+$\delta_e=1$, then $M=2I-J$, with eigenvalues $2,2,-1$, is nonsingular. So
+some $2\times2$ minor is nonzero and $\rk M\ge2$.
+
+(d) By (a), $e_C-k_C\ge e_C-n_C+\alpha_C$. Moreover $\gamma_C+\alpha_C-1\ge1$:
+either $\alpha_C\ge2$, or $C=K_n$ with $n\ge3$ and $\gamma_C\ge1$.
+
+(e) A spanning tree is bipartite, so it has an independent set of size
+$\ge\lceil n_C/2\rceil$. Deleting one end of each of the $\gamma_C$ remaining
+edges leaves an independent set of $C$.
+\end{proof}
+
+\begin{lemma}[t-rigidity of $P_3$ and $C_4$]\label{lem:trigid}
+\begin{enumerate}
+\item[(i)] A core $P_3$ with $k=1$ is t-rigid.
+\item[(ii)] A core $C_4$ with $k=2$ is t-rigid.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Write $M=\begin{pmatrix}1&x&0\\x&1&y\\0&y&1\end{pmatrix}$ with $x,y\ne0$.
+If $k=1$, then $\det M=1-x^2-y^2=0$ and $\ker M=\langle(x,-1,y)\rangle$. If
+this vector were orthogonal to $\one$, we would have $x+y=1$ and
+$x^2+y^2=1$, hence $xy=0$, a contradiction.
+
+(ii) Let the cycle be $v_0v_1v_2v_3$. Since $\alpha(C_4)=2$,
+Lemma~\ref{lem:nullity}(a) with $k=2$ rules out a negative eigenvalue. So $M$
+is the Gram matrix of unit vectors $u_0,\dots,u_3\in\mathbb R^2$ with
+$u_0\perp u_2$ and $u_1\perp u_3$. If $\one\in\operatorname{Im}M=\{(w\cdot
+u_i)_i\}$, there is $w$ with $w\cdot u_i=1$ for all $i$. In the orthonormal
+basis $\{u_0,u_2\}$ this forces $w=u_0+u_2$. Then
+$(u_0\cdot u_1)+(u_2\cdot u_1)=1$ and $(u_0\cdot u_1)^2+(u_2\cdot u_1)^2=1$,
+so $(u_0\cdot u_1)(u_2\cdot u_1)=0$. This contradicts
+$v_0v_1,v_1v_2\in E(H)$.
+\end{proof}
+
+\section{The near-simplex bound and the deletion lemma}\label{sec:nearsimplex}
+
+The following is proved in \cite{EPD}. We give a self-contained proof in the
+present language.
+
+\begin{proposition}\label{prop:nearsimplex}
+Any $d+k$ distinct points of $\mathbb R^d$ with $k\ge3$ have at least $k$
+non-unit pairs.
+\end{proposition}
+
+\begin{proof}
+Let $N=d+k$. By Corollary~\ref{cor:simplex}, any vertex cover of $H$ has at
+least $k-1$ vertices, so $q\ge k-1$. Suppose $q=k-1$. If two edges of $H$
+met, their common vertex together with one end of each other edge would be a
+cover with $k-2$ vertices. So $H$ is a matching with $m=k-1\ge2$ edges, and it
+has no cores.
+
+Lemma~\ref{lem:gram} requires $\dim R\ge N-1-d=m$. In case (A) of
+Lemma~\ref{lem:radical}, $\dim R=b_1-1\le m-1$. In case (B),
+$\dim R\le 0+1<m$. Both are contradictions.
+\end{proof}
+
+\begin{corollary}[deletion lemma]\label{cor:deletion}
+Let $N=2d+1$ and $S\subseteq[N]$ with $|S|=s\le d-2$. Then the number
+$\cov(S)$ of edges of $H$ meeting $S$ satisfies $\cov(S)\le q-d-1+s$. In
+particular, if $q\le d+3$, then $H$ has maximum degree at most $3$.
+\end{corollary}
+
+\begin{proof}
+The remaining $2d+1-s=d+(d+1-s)$ points, with $d+1-s\ge3$, have at least
+$d+1-s$ non-unit pairs by Proposition~\ref{prop:nearsimplex}.
+\end{proof}
+
+\section{Proof of the upper bound}
+
+Let $d\ge4$ and $N=2d+1=a+2b+\sum_Cn_C$, and suppose $q\le d+3$.
+Proposition~\ref{prop:nearsimplex} with $k=d+1$ already gives $q\ge d+1$. By
+Lemma~\ref{lem:gram}, $\dim R\ge d$.
+
+\subsection{Case A: some $K_2$ component is antipodal (by hand)}\label{sec:caseA}
+
+\begin{proposition}\label{prop:caseA}
+Case A is impossible for every $d$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:radical}(A), $b+\sum k_C\ge b_1+\sum k_C\ge d+1$. Using
+$2d+1=a+2b+\sum n_C$, this is $\sum_C(2k_C-n_C)\ge a+1\ge1$. Subtracting it
+from $b+\sum e_C=q\le d+3$ gives $\sum_C(e_C-k_C)\le2$, and every summand
+is $\ge1$ by Lemma~\ref{lem:nullity}(d). So some core $C$ has $2k>n$ and
+$e-k\le2$ (we drop the index $C$).
+
+Its rank is $r=n-k<n/2$, so $n\ge 2r+1$. By Lemma~\ref{lem:neg} its signature
+is $(p,m)$ with $m\le1$, and $\alpha\le p$ by Lemma~\ref{lem:nullity}(a).
+Since $e-k=r+\gamma-1\le2$, we have $r\le3$.
+
+\emph{$r=1$.} If $m=1$, then $p=0<\alpha$. If $M_C\succeq0$, then
+$M_C=vv^T$ with $v_i=\pm1$. All off-diagonal entries are nonzero, and
+$\delta=-v_iv_j>-1$ forces $v_iv_j=-1$ for every pair, so $n\le2$.
+
+\emph{$r=2$.} Here $\gamma\le1$, $n\ge5$ and $e\le n$. If $m=1$, then
+$\alpha\le1$, $C$ is complete, and $e=\binom n2>n$. If $M_C\succeq0$, it is
+the Gram matrix of unit vectors $u_i\in\mathbb R^2$ that are pairwise
+distinct (since $u_i\cdot u_j=-\delta<1$). Each $u_i$ is orthogonal to at most
+the two vectors $\pm u_i^\perp$. Hence every degree is $\ge n-3$ and
+$e\ge n(n-3)/2$, which exceeds $n$ for $n\ge6$. For $n=5$, equality forces
+every $u_i$ to have both $\pm u_i^\perp$ in the set. The set is then invariant
+under rotation by $90^\circ$, so $4\mid n$, which is false.
+
+\emph{$r=3$.} Here $\gamma=0$, so $C$ is a tree with $n\ge7$, and
+$\alpha\ge4>3\ge p$.
+\end{proof}
+
+\subsection{Case B: no antipodal $K_2$ (reduction by hand)}
+
+\begin{proposition}[finite reduction, uniform in $d$]\label{prop:reduction}
+In Case B with $q\le d+3$ and $d\ge4$:
+\begin{enumerate}
+\item[(i)] $\sum_Ck_C\ge d-1$ and $b+\sum_C(e_C-k_C)\le 4$;
+\item[(ii)] there are between $1$ and $4$ cores. Each has
+$\alpha_C+\gamma_C\le5$, hence $n_C\le10$ and $e_C\le13$, and $H$ has
+maximum degree $\le3$;
+\item[(iii)] $b\le 4-\sum_C(e_C-k_C)\le3$ and
+$a\le\sum n_C+1-2\sum\alpha_C$.
+\end{enumerate}
+Moreover, every condition used below depends on $d$ only through
+$2d+1=a+2b+\sum n_C$. So the set of possible triples (multiset of cores,
+$a$, $b$) is finite and does not depend on $d$.
+\end{proposition}
+
+\begin{proof}
+(i) Lemma~\ref{lem:radical}(B) gives $\sum k_C\ge d-1$. Subtract this from
+$b+\sum e_C\le d+3$.
+
+(ii) Since $\sum k_C\ge3$, there is at least one core. Each summand $e_C-k_C$
+is $\ge\gamma_C+\alpha_C-1\ge1$ by Lemma~\ref{lem:nullity}(d). This gives at
+most $4$ cores and $\alpha_C+\gamma_C\le5$. Lemma~\ref{lem:nullity}(e) gives
+$n_C\le10$, and $e_C=n_C-1+\gamma_C\le13$. The degree bound is
+Corollary~\ref{cor:deletion}.
+
+(iii) The bound on $b$ follows from (i) and (ii). For $a$, combine
+$\alpha(H)=a+b+\sum\alpha_C\le d+1$ (Corollary~\ref{cor:simplex}) with
+$2d+1=a+2b+\sum n_C$.
+\end{proof}
+
+\subsection{Case B: the finite enumeration (computer)}\label{sec:enum}
+
+The program \texttt{code/sieve.py} uses only the Python standard library and
+integer arithmetic. It proceeds as follows.
+
+\begin{enumerate}
+\item It generates all $2420$ connected graphs with $n\le10$, $e\le13$ and
+maximum degree $\le3$, up to isomorphism. The generator adds pendant
+vertices or edges and deduplicates with an exact canonical form obtained by
+individualisation and refinement.
+\item It keeps the $163$ graphs with $n\ge3$ and $\alpha+\gamma\le5$.
+\item For each of them it computes $\alpha$, $Z$ and $Z_+$, and the bounds
+$k\le\min(n-\alpha,Z_+)$ if $M_C\succeq0$ and $k\le\min(n-\alpha-1,Z)$
+otherwise, with Lemma~\ref{lem:nullity}(c) for $K_3$. Only the $37$ cores
+with $e-k_{\max}\le4$ can occur (Table~\ref{tab:cores}).
+\item It forms the $75$ multisets of at most $4$ of these cores with
+$\sum(e-k_{\max})\le4$. For each multiset it tries every $b$ and $a$ allowed
+by Proposition~\ref{prop:reduction}(iii) with $d\ge4$, which gives $34$
+instances.
+\item For each instance it checks the necessary conditions: $q\le d+3$;
+$\alpha(H)\le d+1$; the deletion lemma for every $|S|\le d-2$, computed
+exactly on the disjoint union, where a vertex of a $K_2$ has excess $0$ and
+an isolated vertex has excess $-1$; and the radical bound
+$\sum k_C+1\ge d$, maximised over all admissible nullities with at most one
+indefinite core.
+\end{enumerate}
+
+\noindent\textbf{Result.} Exactly five instances survive. All have $d=4$ and
+$q=7$, and in all of them $\sum k_{\max}+1=d$ exactly:
+\[
+P_3+C_4+K_2,\quad P_3+C_5+K_1,\quad P_4+C_4+K_1,\quad K_3+C_4+2K_1,\quad
+P_3+P_3+K_3 .
+\]
+
+\noindent\textbf{Closing the five instances (by hand).} Equality forces every core to
+attain its maximal nullity and $\dim R=\sum k_C+1$. Each instance then
+contains a $P_3$ with $k=1$ or a $C_4$ with $k=2$. By
+Lemma~\ref{lem:trigid}, that core is t-rigid, and Lemma~\ref{lem:radical}(B)
+gives $\dim R=\sum k_C-1\le2<4$.
+
+The same program confirms this mechanically: with the t-rigidity lemmas,
+$0$ instances survive. As a control only, it also runs the analogous
+enumeration for Case A with $b\le59$. That run is not uniform in $d$ and is
+not part of the proof, which for Case A is Proposition~\ref{prop:caseA}; it
+finds no survivor.
+
+Without the zero forcing bounds (option \texttt{--no-zf}), $13$ instances of
+Case B survive the lemmas. These bounds are therefore essential. Their proof
+is Lemma~\ref{lem:nullity}(b).
+
+This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrrrrrrrrl}
+\toprule
+\# & $n$ & $e$ & $\gamma$ & $\alpha$ & $Z$ & $Z_+$ & $k_{\rm psd}\le$ & $k_{\rm ind}\le$ & $e-k\ge$ & edges\\
+\midrule
+1 & 3 & 2 & 0 & 2 & 1 & 1 & 1 & 0 & 1 & \texttt{01 02}\\
+2 & 4 & 3 & 0 & 3 & 2 & 1 & 1 & 0 & 2 & \texttt{01 02 03}\\
+3 & 4 & 3 & 0 & 2 & 1 & 1 & 1 & 1 & 2 & \texttt{01 02 13}\\
+4 & 3 & 3 & 1 & 1 & 2 & 2 & 1 & 1 & 2 & \texttt{01 02 12}\\
+5 & 5 & 4 & 0 & 3 & 2 & 1 & 1 & 1 & 3 & \texttt{01 02 03 14}\\
+6 & 4 & 4 & 1 & 2 & 2 & 2 & 2 & 1 & 2 & \texttt{01 02 03 12}\\
+7 & 5 & 4 & 0 & 3 & 1 & 1 & 1 & 1 & 3 & \texttt{01 02 13 24}\\
+8 & 4 & 4 & 1 & 2 & 2 & 2 & 2 & 1 & 2 & \texttt{01 02 13 23}\\
+9 & 6 & 5 & 0 & 4 & 2 & 1 & 1 & 1 & 4 & \texttt{01 02 03 14 15}\\
+10 & 6 & 5 & 0 & 3 & 2 & 1 & 1 & 2 & 3 & \texttt{01 02 03 14 25}\\
+11 & 6 & 5 & 0 & 4 & 2 & 1 & 1 & 1 & 4 & \texttt{01 02 03 14 45}\\
+12 & 5 & 5 & 1 & 3 & 2 & 2 & 2 & 1 & 3 & \texttt{01 02 03 12 14}\\
+13 & 5 & 5 & 1 & 2 & 2 & 2 & 2 & 2 & 3 & \texttt{01 02 03 14 23}\\
+14 & 5 & 5 & 1 & 3 & 2 & 2 & 2 & 1 & 3 & \texttt{01 02 03 14 24}\\
+15 & 4 & 5 & 2 & 2 & 2 & 2 & 2 & 1 & 3 & \texttt{01 02 03 12 13}\\
+16 & 6 & 5 & 0 & 3 & 1 & 1 & 1 & 1 & 4 & \texttt{01 02 13 24 35}\\
+17 & 5 & 5 & 1 & 2 & 2 & 2 & 2 & 2 & 3 & \texttt{01 02 13 24 34}\\
+18 & 7 & 6 & 0 & 4 & 2 & 1 & 1 & 2 & 4 & \texttt{01 02 03 14 15 26}\\
+19 & 6 & 6 & 1 & 3 & 3 & 2 & 2 & 2 & 4 & \texttt{01 02 03 14 15 23}\\
+20 & 6 & 6 & 1 & 3 & 2 & 2 & 2 & 2 & 4 & \texttt{01 02 03 14 15 24}\\
+21 & 7 & 6 & 0 & 4 & 2 & 1 & 1 & 2 & 4 & \texttt{01 02 03 14 25 36}\\
+22 & 7 & 6 & 0 & 4 & 2 & 1 & 1 & 2 & 4 & \texttt{01 02 03 14 25 46}\\
+23 & 6 & 6 & 1 & 3 & 2 & 2 & 2 & 2 & 4 & \texttt{01 02 03 12 14 25}\\
+24 & 6 & 6 & 1 & 3 & 2 & 2 & 2 & 2 & 4 & \texttt{01 02 03 13 14 25}\\
+25 & 6 & 6 & 1 & 3 & 2 & 2 & 2 & 2 & 4 & \texttt{01 02 03 14 25 34}\\
+26 & 6 & 6 & 1 & 3 & 2 & 2 & 2 & 2 & 4 & \texttt{01 02 03 14 25 45}\\
+27 & 7 & 6 & 0 & 4 & 2 & 1 & 1 & 2 & 4 & \texttt{01 02 03 14 45 56}\\
+28 & 6 & 6 & 1 & 3 & 2 & 2 & 2 & 2 & 4 & \texttt{01 02 03 14 23 45}\\
+29 & 6 & 6 & 1 & 4 & 2 & 2 & 2 & 1 & 4 & \texttt{01 02 03 14 24 45}\\
+30 & 5 & 6 & 2 & 2 & 2 & 2 & 2 & 2 & 4 & \texttt{01 02 03 12 14 23}\\
+31 & 5 & 6 & 2 & 2 & 2 & 2 & 2 & 2 & 4 & \texttt{01 02 03 12 14 34}\\
+32 & 5 & 6 & 2 & 3 & 3 & 2 & 2 & 1 & 4 & \texttt{01 02 03 14 24 34}\\
+33 & 4 & 6 & 3 & 1 & 3 & 3 & 3 & 2 & 3 & \texttt{01 02 03 12 13 23}\\
+34 & 6 & 6 & 1 & 3 & 2 & 2 & 2 & 2 & 4 & \texttt{01 02 13 24 35 45}\\
+35 & 7 & 7 & 1 & 3 & 3 & 2 & 2 & 3 & 4 & \texttt{01 02 03 14 15 26 45}\\
+36 & 6 & 7 & 2 & 2 & 3 & 3 & 3 & 3 & 4 & \texttt{01 02 03 14 15 23 45}\\
+37 & 5 & 7 & 3 & 2 & 3 & 3 & 3 & 2 & 4 & \texttt{01 02 03 12 14 23 34}\\
+\bottomrule
+\end{tabular}
+\caption{The $37$ possible cores of Case B. Edge $ij$ is written \texttt{ij}.
+The last numeric column is $e-\max(k_{\rm psd},k_{\rm ind})$.}
+\label{tab:cores}
+\end{table}
+
+\section{Independent checks}\label{sec:indep}
+
+\paragraph{Direct enumeration for $d=4,5,6$.} The program
+\texttt{code/direct\_check.py} does not use Proposition~\ref{prop:reduction}
+or the degree bound. It also uses a different generator: buckets by a
+Weisfeiler--Leman invariant plus a backtracking isomorphism test. Its counts
+of connected graphs with $e=0,\dots,9$ edges are $1,1,1,3,5,12,30,79,227,710$,
+in agreement with OEIS A002905. On graphs with maximum degree $\le3$ it agrees
+with the first generator.
+
+It enumerates every graph $H$ on $2d+1$ vertices with $q\le d+3$, which gives
+$255$, $751$ and $2227$ graphs for $d=4,5,6$. It then applies
+Corollaries~\ref{cor:simplex} and~\ref{cor:deletion} and the radical bound
+with all nullity choices and the t-rigidity lemmas. No graph survives.
+Without the deletion lemma, $7$ graphs survive for $d=4$, each with a vertex
+of degree $4$, and none for $d=5,6$.
+
+For $d=3$ the same program leaves $25$ graphs, among them $C_5+K_2$, the
+non-unit graph of the pentagonal bipyramid. So the filters do not exclude a
+configuration that really exists.
+
+\paragraph{The referee's verification.} An independent referee rechecked
+every lemma by hand and wrote its own programs (\texttt{referee/}), with
+networkx, before reading ours. Its reduction is different. It starts from
+$\tau(H)=N-\alpha(H)\ge d$, which gives $\sum_C(e_C-\tau_C)\le3$ over the
+nontrivial components. It follows that there are at most $3$ components other
+than $K_1$ and $K_2$, with at most $12$ vertices in total, and that the
+conditions no longer depend on $d$ once $d\ge14$.
+
+For $d=5,\dots,16$ the same five families survive the conditions
+$\alpha(H)\le d+1$ and the deletion lemma:
+\begin{itemize}
+\item $(d-1)K_2+K_3$;
+\item $(d-2)K_2+C_5$;
+\item $(d-2)K_2+T$, where $T$ is a triangle with a pendant path of length
+$2$;
+\item $(d-3)K_2+P_4+K_3$;
+\item $(d-3)K_2+2K_3+K_1$.
+\end{itemize}
+All of them are ruled out by the nullity bounds and Lemma~\ref{lem:trigid}.
+For $d=4$, all $18$ survivors are ruled out as well.
+
+\section{Literature search}\label{sec:lit}
+
+We searched for small-$n$ values of $f_d(n)$ in the following sources:
+Swanepoel \cite{Sw}, which gives exact values for large $n$, and for every
+$n$ only when $d=4$; Brass--Moser--Pach, \S5.2 (whose text we could not
+consult); Maehara \cite{Ma}, which computes the strict Euclidean dimension of
+complete multipartite graphs; Frankl, Kupavskii and Swanepoel \cite{FKS}, on
+non-strict dimension and edge thresholds, a different problem; and OEIS. We
+also searched for ``unit distances'' with ``$2d+1$ points''. We did not
+read Brass \cite{Brass} or van Wamelen \cite{vW} directly; we use them through
+\cite{Sw}. We found no statement of $f_d(2d+1)$ for $d\ge5$.
+
+\section{How this was produced}\label{sec:how}
+
+This work was produced with AI agents. The coordinating agent was Claude
+Opus~5.5, by Anthropic, running in Claude Code, which delegated tasks to
+Claude subagents.
+\begin{itemize}
+\item One agent found the proof and wrote the programs in \texttt{code/}.
+\item A separate referee agent checked every lemma by hand. It redid the
+reduction by a different route and wrote its own programs
+(\texttt{referee/}) before reading ours. It found no error. Its remarks are
+incorporated in this version: the primary source for $d=4$, the Lenz
+configurations, the bound on $b$, the self-contained proof of
+Proposition~\ref{prop:nearsimplex}, and the remark after
+Lemma~\ref{lem:neg}.
+\item A third agent, reading the note as a reviewer would, re-derived the
+lemmas and reproduced the finite step with its own reduction and rank
+certificates.
+\end{itemize}
+Fernando Moreno Ruiz decided to publish this note and has not checked any of
+it by hand. The programs, their expected output and the referee's code
+accompany the note.
+
+\begin{thebibliography}{99}
+\bibitem{AIM} AIM Minimum Rank -- Special Graphs Work Group, Zero forcing sets
+and the minimum rank of graphs, \emph{Linear Algebra Appl.} 428 (2008),
+1628--1648.
+\bibitem{BBF} F. Barioli, W. Barrett, S. M. Fallat, H. T. Hall, L. Hogben,
+B. Shader, P. van den Driessche, H. van der Holst, Zero forcing parameters
+and minimum rank problems, \emph{Linear Algebra Appl.} 433 (2010), 401--411.
+\bibitem{Brass} P. Brass, On the maximum number of unit distances among $n$
+points in dimension four, in \emph{Intuitive Geometry} (Budapest, 1995),
+Bolyai Soc. Math. Stud. 6 (1997), 277--290.
+\bibitem{EPD} Erd\H{o}s Problem a Day, working report on Erd\H{o}s Problem
+\#1085 (wave w031, July 2026), \url{https://erdosproblemaday.com/report/1085}.
+\bibitem{FKS} N. Frankl, A. Kupavskii, K. J. Swanepoel, Embedding graphs in
+Euclidean space, \emph{J. Combin. Theory Ser. A} 171 (2020), 105146.
+\bibitem{Ma} H. Maehara, On the Euclidean dimension of a complete multipartite
+graph, \emph{Discrete Math.} 72 (1988), 285--289.
+\bibitem{Sw} K. J. Swanepoel, Unit distances and diameters in Euclidean
+spaces, \emph{Discrete Comput. Geom.} 41 (2009), 1--27; arXiv:0707.0213.
+\bibitem{vW} P. van Wamelen, The maximum number of unit distances among $n$
+points in dimension four, \emph{Beitr\"age Algebra Geom.} 40 (1999),
+475--477.
+\end{thebibliography}
+
+\end{document}
